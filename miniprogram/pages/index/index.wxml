@@ -123,7 +123,7 @@
       <view class="case-header">
         <view class="case-title-wrap">
           <view class="case-title">{{caseProduct.name}}</view>
-          <view class="case-subtitle">{{caseProduct.enName}} · 实景案例</view>
+          <view class="case-subtitle">{{caseProduct.enName}} · 效果图</view>
         </view>
         <view class="case-close" bindtap="onCloseCases">✕</view>
       </view>

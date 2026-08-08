@@ -1,11 +1,13 @@
 <!--index.wxml 商品展览页-->
-<navigation-bar title="商品展览" back="{{false}}" color="white" background="#ff6b35"></navigation-bar>
+<navigation-bar title="111" back="{{false}}" color="white" background="#161513"></navigation-bar>
 
 <view class="page">
   <!-- 顶部横幅 -->
   <view class="banner">
-    <view class="banner-title">甄选好物</view>
-    <view class="banner-subtitle">品质生活 · 从这里开始</view>
+    <view class="banner-eyebrow">ELEGANT SELECTION</view>
+    <view class="banner-title">居然选品</view>
+    <view class="banner-line"></view>
+    <view class="banner-subtitle">奢石典范 · 居之泰然</view>
   </view>
 
   <!-- 搜索栏 -->

@@ -206,65 +206,46 @@ page {
 }
 
 .product-info {
-  padding: 28rpx 24rpx 32rpx;
+  padding: 32rpx 24rpx 36rpx;
   text-align: center;
 }
 
 .product-name {
-  font-size: 30rpx;
+  font-size: 32rpx;
   font-weight: 500;
-  letter-spacing: 2rpx;
+  letter-spacing: 4rpx;
   color: #1a1a1a;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.product-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18rpx auto;
+
+  &::before,
+  &::after {
+    content: '';
+    width: 28rpx;
+    height: 1rpx;
+    background: linear-gradient(90deg, transparent, #c9a96e);
+  }
+
+  &::after {
+    background: linear-gradient(90deg, #c9a96e, transparent);
+  }
+}
+
 .product-desc {
-  margin-top: 10rpx;
   font-size: 22rpx;
-  letter-spacing: 1rpx;
+  letter-spacing: 2rpx;
   color: #9a9a9a;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.product-divider {
-  width: 40rpx;
-  height: 1rpx;
-  margin: 20rpx auto;
-  background: #d8d3c8;
-}
-
-.product-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.product-price-wrap {
-  display: flex;
-  align-items: baseline;
-
-  .product-price-symbol {
-    font-size: 22rpx;
-    color: #1a1a1a;
-  }
-
-  .product-price {
-    font-size: 34rpx;
-    font-weight: 600;
-    letter-spacing: 1rpx;
-    color: #1a1a1a;
-  }
-
-  .product-original-price {
-    margin-left: 12rpx;
-    font-size: 22rpx;
-    color: #c4c4c4;
-    text-decoration: line-through;
-  }
 }
 
 /* 空状态 */

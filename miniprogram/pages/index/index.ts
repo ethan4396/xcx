@@ -67,14 +67,5 @@ Component({
         icon: 'none',
       })
     },
-    // 加入购物车
-    onAddCart(e: WechatMiniprogram.TouchEvent) {
-      const item = e.currentTarget.dataset.item as Product
-      wx.showToast({
-        title: `已加入购物车`,
-        icon: 'success',
-      })
-      console.log('加入购物车:', item.name)
-    },
   },
 })

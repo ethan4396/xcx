@@ -57,11 +57,6 @@
               <text class="product-price">{{item.price}}</text>
               <text wx:if="{{item.originalPrice}}" class="product-original-price">¥{{item.originalPrice}}</text>
             </view>
-            <view
-              class="product-cart-btn"
-              data-item="{{item}}"
-              catchtap="onAddCart"
-            >+</view>
           </view>
           <view class="product-sales">已售 {{item.sales}} 件</view>
         </view>

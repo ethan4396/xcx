@@ -189,42 +189,71 @@ page {
 
   .product-image {
     width: 100%;
-    height: 560rpx;
+    height: 620rpx;
     display: block;
   }
 
-  .product-tag {
+  .product-badges {
     position: absolute;
-    top: 16rpx;
-    left: 16rpx;
+    top: 20rpx;
+    left: 20rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-badge {
     padding: 6rpx 18rpx;
+    margin-bottom: 12rpx;
     font-size: 20rpx;
     letter-spacing: 4rpx;
-    color: #fff;
-    background: rgba(26, 26, 26, 0.72);
+    color: #f5f1ea;
+    background: rgba(22, 21, 19, 0.72);
+  }
+
+  .product-fav {
+    position: absolute;
+    top: 20rpx;
+    right: 20rpx;
+    width: 64rpx;
+    height: 64rpx;
+    line-height: 64rpx;
+    text-align: center;
+    font-size: 34rpx;
+    color: #f5f1ea;
+    background: rgba(22, 21, 19, 0.45);
+    border-radius: 50%;
+  }
+
+  .fav-active {
+    color: #c9a96e;
   }
 }
 
 .product-info {
-  padding: 32rpx 24rpx 36rpx;
+  padding: 36rpx 32rpx 40rpx;
   text-align: center;
 }
 
 .product-name {
-  font-size: 32rpx;
+  font-size: 36rpx;
   font-weight: 500;
-  letter-spacing: 4rpx;
+  letter-spacing: 8rpx;
   color: #1a1a1a;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.product-enname {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  letter-spacing: 6rpx;
+  color: #b0a893;
 }
 
 .product-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 18rpx auto;
+  margin: 24rpx auto;
 
   &::before,
   &::after {
@@ -239,13 +268,209 @@ page {
   }
 }
 
-.product-desc {
+.product-meta {
   font-size: 22rpx;
   letter-spacing: 2rpx;
   color: #9a9a9a;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.product-rarity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16rpx;
+
+  .rarity-label {
+    font-size: 20rpx;
+    letter-spacing: 4rpx;
+    color: #9a9a9a;
+    margin-right: 16rpx;
+  }
+
+  .rarity-diamonds {
+    font-size: 20rpx;
+    letter-spacing: 6rpx;
+    color: #c9a96e;
+  }
+}
+
+.product-styles {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+
+  .style-tag {
+    padding: 6rpx 20rpx;
+    margin: 0 8rpx 8rpx 0;
+    font-size: 20rpx;
+    letter-spacing: 2rpx;
+    color: #6b6558;
+    border: 1rpx solid #ddd5c5;
+  }
+}
+
+.product-spaces {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: #9a9a9a;
+}
+
+.product-price-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-top: 24rpx;
+
+  .price-label {
+    font-size: 20rpx;
+    letter-spacing: 4rpx;
+    color: #9a9a9a;
+    margin-right: 16rpx;
+  }
+
+  .price-symbol {
+    font-size: 24rpx;
+    color: #1a1a1a;
+  }
+
+  .price-value {
+    font-size: 40rpx;
+    font-weight: 600;
+    letter-spacing: 2rpx;
+    color: #1a1a1a;
+  }
+
+  .price-unit {
+    font-size: 20rpx;
+    color: #9a9a9a;
+    margin-left: 8rpx;
+  }
+}
+
+.product-actions {
+  display: flex;
+  margin-top: 32rpx;
+
+  .action-btn {
+    flex: 1;
+    height: 76rpx;
+    line-height: 76rpx;
+    text-align: center;
+    font-size: 24rpx;
+    letter-spacing: 6rpx;
+  }
+
+  .action-outline {
+    margin-right: 20rpx;
+    color: #1a1a1a;
+    border: 1rpx solid #1a1a1a;
+  }
+
+  .action-favored {
+    color: #c9a96e;
+    border-color: #c9a96e;
+  }
+
+  .action-solid {
+    color: #f5f1ea;
+    background: #1a1a1a;
+  }
+}
+
+/* 案例弹窗 */
+.case-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(22, 21, 19, 0.75);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.case-show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+
+  .case-panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+}
+
+.case-panel {
+  width: 640rpx;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  padding: 32rpx;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(60rpx) scale(0.95);
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.case-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  .case-title {
+    font-size: 34rpx;
+    font-weight: 500;
+    letter-spacing: 6rpx;
+    color: #1a1a1a;
+  }
+
+  .case-subtitle {
+    margin-top: 8rpx;
+    font-size: 20rpx;
+    letter-spacing: 4rpx;
+    color: #b0a893;
+  }
+
+  .case-close {
+    padding: 8rpx;
+    font-size: 32rpx;
+    color: #9a9a9a;
+  }
+}
+
+.case-divider {
+  width: 48rpx;
+  height: 2rpx;
+  margin: 20rpx 0;
+  background: #c9a96e;
+}
+
+.case-scroll {
+  flex: 1;
+  max-height: 56vh;
+
+  .case-image {
+    width: 100%;
+    display: block;
+    margin-bottom: 16rpx;
+  }
+
+  .case-empty {
+    padding: 80rpx 0;
+    text-align: center;
+    font-size: 24rpx;
+    letter-spacing: 4rpx;
+    color: #9a9a9a;
+  }
 }
 
 /* 空状态 */

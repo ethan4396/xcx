@@ -56,12 +56,56 @@
       >
         <view class="product-image-wrap">
           <image class="product-image" src="{{item.image}}" mode="aspectFill" lazy-load />
-          <view wx:if="{{item.tag}}" class="product-tag">{{item.tag}}</view>
+          <view class="product-badges">
+            <view
+              wx:for="{{item.tags}}"
+              wx:for-item="tag"
+              wx:key="*this"
+              class="product-badge"
+            >{{tag}}</view>
+          </view>
+          <view
+            class="product-fav {{item.favored ? 'fav-active' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="onFavorite"
+          >{{item.favored ? '♥' : '♡'}}</view>
         </view>
         <view class="product-info">
           <view class="product-name">{{item.name}}</view>
+          <view class="product-enname">{{item.enName}}</view>
           <view class="product-divider"></view>
-          <view class="product-desc">{{item.desc}}</view>
+          <view class="product-meta">{{item.origin}} · {{item.material}}</view>
+          <view class="product-rarity">
+            <text class="rarity-label">稀缺度</text>
+            <text class="rarity-diamonds">{{item.rarityText}}</text>
+          </view>
+          <view class="product-styles">
+            <text
+              wx:for="{{item.styles}}"
+              wx:for-item="style"
+              wx:key="*this"
+              class="style-tag"
+            >{{style}}</text>
+          </view>
+          <view class="product-spaces">适用空间 · {{item.spaces}}</view>
+          <view class="product-price-line">
+            <text class="price-label">参考价</text>
+            <text class="price-symbol">¥</text>
+            <text class="price-value">{{item.price}}</text>
+            <text class="price-unit">/㎡ 起</text>
+          </view>
+          <view class="product-actions">
+            <view
+              class="action-btn action-outline {{item.favored ? 'action-favored' : ''}}"
+              data-id="{{item.id}}"
+              catchtap="onFavorite"
+            >{{item.favored ? '已收藏' : '收藏'}}</view>
+            <view
+              class="action-btn action-solid"
+              data-item="{{item}}"
+              catchtap="onViewCases"
+            >查看案例</view>
+          </view>
         </view>
       </view>
     </view>
@@ -72,4 +116,31 @@
       <view class="empty-text">没有找到相关商品</view>
     </view>
   </scroll-view>
+
+  <!-- 案例弹窗 -->
+  <view class="case-mask {{caseVisible ? 'case-show' : ''}}" bindtap="onCloseCases">
+    <view class="case-panel" catchtap="noop">
+      <view class="case-header">
+        <view class="case-title-wrap">
+          <view class="case-title">{{caseProduct.name}}</view>
+          <view class="case-subtitle">{{caseProduct.enName}} · 实景案例</view>
+        </view>
+        <view class="case-close" bindtap="onCloseCases">✕</view>
+      </view>
+      <view class="case-divider"></view>
+      <scroll-view class="case-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <block wx:if="{{caseProduct.cases.length > 0}}">
+          <image
+            wx:for="{{caseProduct.cases}}"
+            wx:key="*this"
+            class="case-image"
+            src="{{item}}"
+            mode="widthFix"
+            lazy-load
+          />
+        </block>
+        <view class="case-empty" wx:else>案例图整理中，敬请期待</view>
+      </scroll-view>
+    </view>
+  </view>
 </view>

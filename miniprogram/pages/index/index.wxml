@@ -12,7 +12,7 @@
 
   <!-- 搜索栏 -->
   <view class="search-bar">
-    <text class="search-icon">🔍</text>
+    <image class="search-icon" src="/images/0403064d54550123.png" mode="aspectFit" />
     <input
       class="search-input"
       placeholder="搜索商品名称或描述"

@@ -120,27 +120,29 @@
   <!-- 案例弹窗 -->
   <view class="case-mask {{caseVisible ? 'case-show' : ''}}" bindtap="onCloseCases">
     <view class="case-panel" catchtap="noop">
-      <view class="case-header">
-        <view class="case-title-wrap">
-          <view class="case-title">{{caseProduct.name}}</view>
-          <view class="case-subtitle">{{caseProduct.enName}} · 效果图</view>
+      <view class="case-frame">
+        <view class="case-header">
+          <view class="case-title-wrap">
+            <view class="case-title">{{caseProduct.name}}</view>
+            <view class="case-subtitle">{{caseProduct.enName}} · 效果图</view>
+          </view>
+          <view class="case-close" bindtap="onCloseCases">✕</view>
         </view>
-        <view class="case-close" bindtap="onCloseCases">✕</view>
+        <view class="case-divider"></view>
+        <scroll-view class="case-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+          <block wx:if="{{caseProduct.cases.length > 0}}">
+            <image
+              wx:for="{{caseProduct.cases}}"
+              wx:key="*this"
+              class="case-image"
+              src="{{item}}"
+              mode="widthFix"
+              lazy-load
+            />
+          </block>
+          <view class="case-empty" wx:else>案例图整理中，敬请期待</view>
+        </scroll-view>
       </view>
-      <view class="case-divider"></view>
-      <scroll-view class="case-scroll" scroll-y enhanced show-scrollbar="{{false}}">
-        <block wx:if="{{caseProduct.cases.length > 0}}">
-          <image
-            wx:for="{{caseProduct.cases}}"
-            wx:key="*this"
-            class="case-image"
-            src="{{item}}"
-            mode="widthFix"
-            lazy-load
-          />
-        </block>
-        <view class="case-empty" wx:else>案例图整理中，敬请期待</view>
-      </scroll-view>
     </view>
   </view>
 </view>

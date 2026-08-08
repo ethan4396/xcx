@@ -51,6 +51,7 @@
         <view class="product-info">
           <view class="product-name">{{item.name}}</view>
           <view class="product-desc">{{item.desc}}</view>
+          <view class="product-divider"></view>
           <view class="product-bottom">
             <view class="product-price-wrap">
               <text class="product-price-symbol">¥</text>
@@ -58,7 +59,6 @@
               <text wx:if="{{item.originalPrice}}" class="product-original-price">¥{{item.originalPrice}}</text>
             </view>
           </view>
-          <view class="product-sales">已售 {{item.sales}} 件</view>
         </view>
       </view>
     </view>

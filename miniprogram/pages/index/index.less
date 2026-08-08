@@ -1,61 +1,223 @@
-/**index.less**/
+/**index.less 商品展览页**/
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
+  background: #f5f6f8;
 }
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 顶部横幅 */
+.banner {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff9f43 100%);
+  padding: 32rpx 32rpx 80rpx;
+
+  .banner-title {
+    font-size: 48rpx;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .banner-subtitle {
+    margin-top: 8rpx;
+    font-size: 26rpx;
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin: -48rpx 24rpx 0;
+  padding: 0 24rpx;
+  height: 80rpx;
+  background: #fff;
+  border-radius: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1;
+
+  .search-icon {
+    font-size: 28rpx;
+    margin-right: 12rpx;
+  }
+
+  .search-input {
+    flex: 1;
+    font-size: 28rpx;
+  }
+
+  .search-placeholder {
+    color: #bbb;
+  }
+
+  .search-clear {
+    padding: 8rpx;
+    font-size: 26rpx;
+    color: #999;
+  }
+}
+
+/* 分类标签 */
+.category-scroll {
+  white-space: nowrap;
+  margin-top: 24rpx;
+
+  .category-list {
+    display: inline-flex;
+    padding: 0 24rpx;
+  }
+
+  .category-item {
+    padding: 12rpx 32rpx;
+    margin-right: 20rpx;
+    font-size: 26rpx;
+    color: #666;
+    background: #fff;
+    border-radius: 32rpx;
+  }
+
+  .category-active {
+    color: #fff;
+    background: #ff6b35;
+    font-weight: bold;
+  }
+}
+
+/* 商品列表 */
 .scrollarea {
   flex: 1;
   overflow-y: hidden;
+  margin-top: 24rpx;
 }
 
-.userinfo {
+.product-grid {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: #aaa;
-  width: 80%;
+  flex-wrap: wrap;
+  padding: 0 16rpx 32rpx;
 }
 
-.userinfo-avatar {
+.product-card {
+  width: calc(50% - 16rpx);
+  margin: 0 8rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
   overflow: hidden;
-  width: 128rpx;
-  height: 128rpx;
-  margin: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.product-image-wrap {
+  position: relative;
+
+  .product-image {
+    width: 100%;
+    height: 340rpx;
+    display: block;
+  }
+
+  .product-tag {
+    position: absolute;
+    top: 12rpx;
+    left: 12rpx;
+    padding: 4rpx 16rpx;
+    font-size: 20rpx;
+    color: #fff;
+    background: #ff4757;
+    border-radius: 8rpx;
+  }
+}
+
+.product-info {
+  padding: 16rpx 20rpx 20rpx;
+}
+
+.product-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+}
+
+.product-price-wrap {
+  display: flex;
+  align-items: baseline;
+
+  .product-price-symbol {
+    font-size: 22rpx;
+    color: #ff4757;
+  }
+
+  .product-price {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #ff4757;
+  }
+
+  .product-original-price {
+    margin-left: 8rpx;
+    font-size: 22rpx;
+    color: #bbb;
+    text-decoration: line-through;
+  }
+}
+
+.product-cart-btn {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b35, #ff9f43);
   border-radius: 50%;
 }
 
-.usermotto {
-  margin-top: 200px;
-}
-.avatar-wrapper {
-  padding: 0;
-  width: 56px !important;
-  border-radius: 8px;
-  margin-top: 40px;
-  margin-bottom: 40px;
+.product-sales {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #bbb;
 }
 
-.avatar {
-  display: block;
-  width: 56px;
-  height: 56px;
-}
-
-.nickname-wrapper {
+/* 空状态 */
+.empty {
   display: flex;
-  width: 100%;
-  padding: 16px;
-  box-sizing: border-box;
-  border-top: .5px solid rgba(0, 0, 0, 0.1);
-  border-bottom: .5px solid rgba(0, 0, 0, 0.1);
-  color: black;
-}
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
 
-.nickname-label {
-  width: 105px;
-}
+  .empty-icon {
+    font-size: 80rpx;
+  }
 
-.nickname-input {
-  flex: 1;
+  .empty-text {
+    margin-top: 20rpx;
+    font-size: 28rpx;
+    color: #999;
+  }
 }

@@ -1,5 +1,5 @@
 <!--index.wxml 商品展览页-->
-<navigation-bar title="111" back="{{false}}" color="white" background="#161513"></navigation-bar>
+<navigation-bar title="居然石材" back="{{false}}" color="white" background="#161513"></navigation-bar>
 
 <view class="page">
   <!-- 顶部横幅 -->
@@ -32,7 +32,15 @@
         class="category-item {{activeCategory === item ? 'category-active' : ''}}"
         data-category="{{item}}"
         bindtap="onCategoryTap"
-      >{{item}}</view>
+      >
+        <view class="category-diamond"></view>
+        <text class="category-text">{{item}}</text>
+        <view class="category-underline">
+          <view class="underline-line"></view>
+          <view class="underline-dot"></view>
+          <view class="underline-line"></view>
+        </view>
+      </view>
     </view>
   </scroll-view>
 

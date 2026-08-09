@@ -64,11 +64,6 @@
               class="product-badge"
             >{{tag}}</view>
           </view>
-          <view
-            class="product-fav {{item.favored ? 'fav-active' : ''}}"
-            data-id="{{item.id}}"
-            catchtap="onFavorite"
-          >{{item.favored ? '♥' : '♡'}}</view>
         </view>
         <view class="product-info">
           <view class="product-name">{{item.name}}</view>

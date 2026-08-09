@@ -1,0 +1,45 @@
+<!--favorites.wxml 收藏页-->
+<navigation-bar title="我的收藏" back="{{false}}" color="white" background="#161513"></navigation-bar>
+
+<view class="fav-page">
+  <scroll-view class="fav-scroll" scroll-y type="list">
+    <block wx:if="{{favorites.length > 0}}">
+      <view class="fav-count">已收藏 {{favorites.length}} 件珍品</view>
+      <view
+        class="fav-card"
+        wx:for="{{favorites}}"
+        wx:key="id"
+        data-item="{{item}}"
+        bindtap="onProductTap"
+      >
+        <image class="fav-image" src="{{item.image}}" mode="aspectFill" lazy-load />
+        <view class="fav-info">
+          <view class="fav-name">{{item.name}}</view>
+          <view class="fav-enname">{{item.enName}}</view>
+          <view class="fav-meta">{{item.origin}} · {{item.material}}</view>
+          <view class="fav-price-wrap">
+            <text class="fav-price-label">参考价</text>
+            <text class="fav-price">¥{{item.price}}</text>
+            <text class="fav-price-unit">/㎡ 起</text>
+          </view>
+          <view class="fav-remove" data-id="{{item.id}}" catchtap="onRemove">取消收藏</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="fav-empty" wx:else>
+      <view class="fav-empty-icon">♡</view>
+      <view class="fav-empty-text">还没有收藏任何石材</view>
+      <view class="fav-empty-hint">去首页挑选心仪的珍品吧</view>
+    </view>
+
+    <view class="fav-bottom-space"></view>
+  </scroll-view>
+
+  <!-- 底部功能按钮 -->
+  <view class="fav-actions">
+    <view class="fav-btn fav-btn-outline" bindtap="onConsult">留言咨询</view>
+    <view class="fav-btn fav-btn-solid" bindtap="onContact">联系我们</view>
+  </view>
+</view>

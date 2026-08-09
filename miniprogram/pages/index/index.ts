@@ -1,5 +1,5 @@
 // index.ts 高端奢石选品展示
-import { allProducts, toggleFavorite, Product } from '../../utils/products'
+import { allProducts, toggleFavorite, Product, initFavored } from '../../utils/products'
 
 const categories = ['全部', '顶级奢石', '黑色贵族', '高级灰']
 
@@ -8,10 +8,14 @@ let listViewHeight = 0
 const windowWidth = wx.getSystemInfoSync().windowWidth
 const collapseExtraPx = (360 * windowWidth) / 750
 
+// 搜索防抖定时器句柄
+let searchTimer: ReturnType<typeof setTimeout> | null = null
+
 Component({
   pageLifetimes: {
     // 每次回到选品页刷新列表，同步收藏状态与标签栏选中态
     show() {
+      initFavored()
       this.filterProducts()
       const tabbar = this.getTabBar && this.getTabBar()
       if (tabbar) {
@@ -27,6 +31,8 @@ Component({
           if (rect) listViewHeight = rect.height
         })
         .exec()
+      // 首次进入也执行筛选，避免只依赖 show() 导致 lazyCodeLoading 下时序不可靠
+      this.filterProducts()
     },
   },
   data: {
@@ -49,9 +55,15 @@ Component({
         () => this.filterProducts()
       )
     },
-    // 搜索输入
+    // 搜索输入（立即更新 keyword 显示，300ms 防抖后筛选）
     onSearchInput(e: WechatMiniprogram.Input) {
-      this.setData({ keyword: e.detail.value }, () => this.filterProducts())
+      const value = e.detail.value
+      this.setData({ keyword: value })
+      if (searchTimer) clearTimeout(searchTimer)
+      searchTimer = setTimeout(() => {
+        searchTimer = null
+        this.filterProducts()
+      }, 300)
     },
     // 商品列表滚动：上滑折叠横幅（内容足够长才折叠，防止短列表抖动），回顶恢复
     onListScroll(e: WechatMiniprogram.CustomEvent<{ scrollTop: number; scrollHeight: number }>) {
@@ -66,24 +78,27 @@ Component({
         this.setData({ bannerCollapsed: false })
       }
     },
-    // 清空搜索
+    // 清空搜索（立即筛选，同时取消待执行防抖）
     onClearKeyword() {
+      if (searchTimer) { clearTimeout(searchTimer); searchTimer = null }
       this.setData({ keyword: '' }, () => this.filterProducts())
     },
-    // 筛选商品
+    // 筛选商品（spread 创建新对象引用，强制 Skyline 检测 faved 等子属性变更）
     filterProducts() {
       const { activeCategory, keyword } = this.data
       const kw = keyword.trim().toLowerCase()
-      const filtered = allProducts.filter((p) => {
-        const matchCategory = activeCategory === '全部' || p.category === activeCategory
-        const matchKeyword =
-          !kw ||
-          p.name.includes(kw) ||
-          p.enName.toLowerCase().includes(kw) ||
-          p.origin.includes(kw) ||
-          p.styles.some((s) => s.includes(kw))
-        return matchCategory && matchKeyword
-      })
+      const filtered = allProducts
+        .filter((p) => {
+          const matchCategory = activeCategory === '全部' || p.category === activeCategory
+          const matchKeyword =
+            !kw ||
+            p.name.includes(kw) ||
+            p.enName.toLowerCase().includes(kw) ||
+            p.origin.includes(kw) ||
+            p.styles.some((s) => s.includes(kw))
+          return matchCategory && matchKeyword
+        })
+        .map((p) => ({ ...p }))
       this.setData({ filteredProducts: filtered })
     },
     // 收藏 / 取消收藏

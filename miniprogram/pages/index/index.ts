@@ -6,7 +6,7 @@ const categories = ['全部', '顶级奢石', '黑色贵族', '高级灰']
 // 列表可视高度（展开态测量）与折叠释放的高度（px）
 let listViewHeight = 0
 const windowWidth = wx.getSystemInfoSync().windowWidth
-const collapseExtraPx = (460 * windowWidth) / 750
+const collapseExtraPx = (360 * windowWidth) / 750
 
 Component({
   pageLifetimes: {

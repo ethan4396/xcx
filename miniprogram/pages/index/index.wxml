@@ -1,11 +1,11 @@
 <!--index.wxml 商品展览页-->
 <navigation-bar title="居然石材" back="{{false}}" color="white" background="#161513"></navigation-bar>
 
-<view class="page">
+<view class="page {{bannerCollapsed ? 'page-collapsed' : ''}}">
   <!-- 顶部横幅 -->
-  <view class="banner">
+  <view class="banner {{bannerCollapsed ? 'banner-collapsed' : ''}}">
     <view class="banner-eyebrow">ELEGANT SELECTION</view>
-    <view class="banner-title">居然选品</view>
+    <view class="banner-title">居然选材</view>
     <view class="banner-line"></view>
     <view class="banner-subtitle">奢石典范 · 居之泰然</view>
   </view>
@@ -45,7 +45,7 @@
   </scroll-view>
 
   <!-- 商品列表 -->
-  <scroll-view class="scrollarea" scroll-y type="list">
+  <scroll-view class="scrollarea" scroll-y type="list" scroll-top="{{scrollTop}}" bindscroll="onListScroll">
     <view class="product-grid" wx:if="{{filteredProducts.length > 0}}">
       <view
         class="product-card"
@@ -75,10 +75,6 @@
           <view class="product-enname">{{item.enName}}</view>
           <view class="product-divider"></view>
           <view class="product-meta">{{item.origin}} · {{item.material}}</view>
-          <view class="product-rarity">
-            <text class="rarity-label">稀缺度</text>
-            <text class="rarity-diamonds">{{item.rarityText}}</text>
-          </view>
           <view class="product-styles">
             <text
               wx:for="{{item.styles}}"

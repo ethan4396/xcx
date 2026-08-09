@@ -11,13 +11,35 @@ page {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  position: relative;
+  padding-top: 460rpx;
+  box-sizing: border-box;
+  transition: padding-top 0.4s ease;
 }
 
-/* 顶部横幅 */
+.page-collapsed {
+  padding-top: 0;
+
+  .search-bar {
+    margin-top: 24rpx;
+  }
+}
+
+/* 顶部横幅（悬浮，不占布局，折叠不影响列表高度） */
 .banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 460rpx;
+  box-sizing: border-box;
   background: linear-gradient(160deg, #161513 0%, #2a2723 100%);
   padding: 64rpx 32rpx 112rpx;
   text-align: center;
+  overflow: hidden;
+  opacity: 1;
+  transition: transform 0.4s ease, opacity 0.3s ease;
 
   .banner-eyebrow {
     font-size: 20rpx;
@@ -47,18 +69,24 @@ page {
   }
 }
 
+.banner-collapsed {
+  transform: translateY(-105%);
+  opacity: 0;
+}
+
 /* 搜索栏 */
 .search-bar {
   display: flex;
   align-items: center;
   margin: -48rpx 24rpx 0;
+  transition: margin-top 0.4s ease;
   padding: 0 24rpx;
   height: 80rpx;
   background: #fff;
   border-radius: 40rpx;
   box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
   position: relative;
-  z-index: 1;
+  z-index: 2;
 
   .search-icon {
     width: 32rpx;
@@ -272,26 +300,6 @@ page {
   font-size: 22rpx;
   letter-spacing: 2rpx;
   color: #9a9a9a;
-}
-
-.product-rarity {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 16rpx;
-
-  .rarity-label {
-    font-size: 20rpx;
-    letter-spacing: 4rpx;
-    color: #9a9a9a;
-    margin-right: 16rpx;
-  }
-
-  .rarity-diamonds {
-    font-size: 20rpx;
-    letter-spacing: 6rpx;
-    color: #c9a96e;
-  }
 }
 
 .product-styles {

@@ -9,6 +9,16 @@ const windowWidth = wx.getSystemInfoSync().windowWidth
 const collapseExtraPx = (460 * windowWidth) / 750
 
 Component({
+  pageLifetimes: {
+    // 每次回到选品页刷新列表，同步收藏状态与标签栏选中态
+    show() {
+      this.filterProducts()
+      const tabbar = this.getTabBar && this.getTabBar()
+      if (tabbar) {
+        tabbar.setData({ selected: 0 })
+      }
+    },
+  },
   lifetimes: {
     ready() {
       this.createSelectorQuery()

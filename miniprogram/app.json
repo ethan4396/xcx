@@ -9,6 +9,7 @@
     "navigationStyle": "custom"
   },
   "tabBar": {
+    "custom": true,
     "color": "#9a9a9a",
     "selectedColor": "#1a1a1a",
     "backgroundColor": "#ffffff",
@@ -16,7 +17,7 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "臻选"
+        "text": "选品"
       },
       {
         "pagePath": "pages/favorites/favorites",

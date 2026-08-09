@@ -134,15 +134,15 @@ page {
 }
 
 .fav-bottom-space {
-  height: 160rpx;
+  height: 280rpx;
 }
 
-/* 底部功能按钮 */
+/* 底部功能按钮（位于自定义标签栏上方） */
 .fav-actions {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: calc(110rpx + env(safe-area-inset-bottom));
   display: flex;
   padding: 20rpx 24rpx;
   background: #fff;

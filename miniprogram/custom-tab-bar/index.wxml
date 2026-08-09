@@ -1,0 +1,24 @@
+<!--custom-tab-bar 黑金自定义标签栏-->
+<view class="tabbar">
+  <view class="tabbar-line"></view>
+  <view class="tabbar-inner">
+    <view
+      class="tabbar-item {{selected === 0 ? 'tabbar-active' : ''}}"
+      data-index="0"
+      data-path="/pages/index/index"
+      bindtap="onSwitch"
+    >
+      <view class="tab-diamond"></view>
+      <text class="tab-text">选品</text>
+    </view>
+    <view
+      class="tabbar-item {{selected === 1 ? 'tabbar-active' : ''}}"
+      data-index="1"
+      data-path="/pages/favorites/favorites"
+      bindtap="onSwitch"
+    >
+      <view class="tab-diamond"></view>
+      <text class="tab-text">收藏</text>
+    </view>
+  </view>
+</view>

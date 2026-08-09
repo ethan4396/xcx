@@ -3,9 +3,13 @@ import { getFavorites, toggleFavorite, Product } from '../../utils/products'
 
 Component({
   pageLifetimes: {
-    // 每次进入页面刷新收藏列表
+    // 每次进入页面刷新收藏列表与标签栏选中态
     show() {
       this.refresh()
+      const tabbar = this.getTabBar && this.getTabBar()
+      if (tabbar) {
+        tabbar.setData({ selected: 1 })
+      }
     },
   },
   data: {

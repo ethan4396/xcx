@@ -1,10 +1,11 @@
 // favorites.ts 收藏页
-import { getFavorites, toggleFavorite, Product } from '../../utils/products'
+import { getFavorites, toggleFavorite, Product, initFavored } from '../../utils/products'
 
 Component({
   pageLifetimes: {
     // 每次进入页面刷新收藏列表与标签栏选中态
     show() {
+      initFavored()
       this.refresh()
       const tabbar = this.getTabBar && this.getTabBar()
       if (tabbar) {
@@ -30,7 +31,7 @@ Component({
     // 阻止面板点击穿透
     noop() {},
     refresh() {
-      this.setData({ favorites: getFavorites() })
+      this.setData({ favorites: getFavorites().map((p) => ({ ...p })) })
     },
     // 取消收藏
     onRemove(e: WechatMiniprogram.TouchEvent) {

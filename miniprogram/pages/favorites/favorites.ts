@@ -14,18 +14,23 @@ Component({
   },
   data: {
     favorites: [] as Product[],
+    caseVisible: false,
+    caseProduct: null as Product | null,
   },
   methods: {
+    // 点击卡片查看案例
+    onCardTap(e: WechatMiniprogram.TouchEvent) {
+      const item = e.currentTarget.dataset.item as Product
+      this.setData({ caseVisible: true, caseProduct: item })
+    },
+    // 关闭案例弹窗
+    onCloseCases() {
+      this.setData({ caseVisible: false })
+    },
+    // 阻止面板点击穿透
+    noop() {},
     refresh() {
       this.setData({ favorites: getFavorites() })
-    },
-    // 点击商品
-    onProductTap(e: WechatMiniprogram.TouchEvent) {
-      const item = e.currentTarget.dataset.item as Product
-      wx.showToast({
-        title: `查看：${item.name}`,
-        icon: 'none',
-      })
     },
     // 取消收藏
     onRemove(e: WechatMiniprogram.TouchEvent) {

@@ -10,7 +10,7 @@
         wx:for="{{favorites}}"
         wx:key="id"
         data-item="{{item}}"
-        bindtap="onProductTap"
+        bindtap="onCardTap"
       >
         <image class="fav-image" src="{{item.image}}" mode="aspectFill" lazy-load />
         <view class="fav-info">
@@ -41,5 +41,34 @@
   <view class="fav-actions">
     <view class="fav-btn fav-btn-outline" bindtap="onConsult">留言咨询</view>
     <view class="fav-btn fav-btn-solid" bindtap="onContact">联系我们</view>
+  </view>
+
+  <!-- 案例弹窗 -->
+  <view class="case-mask {{caseVisible ? 'case-show' : ''}}" bindtap="onCloseCases">
+    <view class="case-panel" catchtap="noop">
+      <view class="case-frame">
+        <view class="case-header">
+          <view class="case-title-wrap">
+            <view class="case-title">{{caseProduct.name}}</view>
+            <view class="case-subtitle">{{caseProduct.enName}} · 效果图</view>
+          </view>
+          <view class="case-close" bindtap="onCloseCases">✕</view>
+        </view>
+        <view class="case-divider"></view>
+        <scroll-view class="case-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+          <block wx:if="{{caseProduct.cases.length > 0}}">
+            <image
+              wx:for="{{caseProduct.cases}}"
+              wx:key="*this"
+              class="case-image"
+              src="{{item}}"
+              mode="widthFix"
+              lazy-load
+            />
+          </block>
+          <view class="case-empty" wx:else>案例图整理中，敬请期待</view>
+        </scroll-view>
+      </view>
+    </view>
   </view>
 </view>

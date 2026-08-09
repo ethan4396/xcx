@@ -51,8 +51,6 @@
         class="product-card"
         wx:for="{{filteredProducts}}"
         wx:key="id"
-        data-item="{{item}}"
-        bindtap="onProductTap"
       >
         <view class="product-image-wrap">
           <image class="product-image" src="{{item.image}}" mode="aspectFill" lazy-load />

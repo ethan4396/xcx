@@ -86,14 +86,6 @@ Component({
       })
       this.setData({ filteredProducts: filtered })
     },
-    // 点击商品
-    onProductTap(e: WechatMiniprogram.TouchEvent) {
-      const item = e.currentTarget.dataset.item as Product
-      wx.showToast({
-        title: `查看：${item.name}`,
-        icon: 'none',
-      })
-    },
     // 收藏 / 取消收藏
     onFavorite(e: WechatMiniprogram.TouchEvent) {
       const id = e.currentTarget.dataset.id as number

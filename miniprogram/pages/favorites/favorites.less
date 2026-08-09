@@ -137,6 +137,114 @@ page {
   height: 280rpx;
 }
 
+/* 案例弹窗 */
+.case-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(22, 21, 19, 0.75);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.case-show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+
+  .case-panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+}
+
+.case-panel {
+  position: relative;
+  width: 660rpx;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #a8854e 0%, #e8d5a8 30%, #c9a96e 55%, #f0e2bc 80%, #a8854e 100%);
+  padding: 8rpx;
+  border-radius: 32rpx;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(60rpx) scale(0.95);
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.case-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #faf7f1;
+  border-radius: 22rpx;
+  padding: 36rpx 32rpx;
+}
+
+.case-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  .case-title {
+    font-size: 34rpx;
+    font-weight: 500;
+    letter-spacing: 6rpx;
+    color: #1a1a1a;
+  }
+
+  .case-subtitle {
+    margin-top: 8rpx;
+    font-size: 20rpx;
+    letter-spacing: 4rpx;
+    color: #b0a893;
+  }
+
+  .case-close {
+    padding: 8rpx;
+    font-size: 32rpx;
+    color: #c9a96e;
+  }
+}
+
+.case-divider {
+  width: 48rpx;
+  height: 2rpx;
+  margin: 20rpx 0;
+  background: #c9a96e;
+}
+
+.case-scroll {
+  flex: 1;
+  max-height: 56vh;
+
+  .case-image {
+    width: 100%;
+    display: block;
+    margin-bottom: 16rpx;
+    border: 1rpx solid #e3d9c3;
+    box-sizing: border-box;
+  }
+
+  .case-empty {
+    padding: 80rpx 0;
+    text-align: center;
+    font-size: 24rpx;
+    letter-spacing: 4rpx;
+    color: #9a9a9a;
+  }
+}
+
 /* 底部功能按钮（位于自定义标签栏上方） */
 .fav-actions {
   position: fixed;

@@ -3,16 +3,24 @@ App<IAppOption>({
   globalData: {},
   onLaunch() {
     // 展示本地存储能力
-    const logs = wx.getStorageSync('logs') || []
+    const logs: number[] = wx.getStorageSync('logs') || []
     logs.unshift(Date.now())
     wx.setStorageSync('logs', logs)
 
     // 登录
     wx.login({
-      success: res => {
+      success: (res) => {
         console.log(res.code)
         // 发送 res.code 到后台换取 openId, sessionKey, unionId
       },
     })
+  },
+
+  onError(err: string) {
+    console.error('[App onError]', err)
+  },
+
+  onUnhandledRejection(res: WechatMiniprogram.OnUnhandledRejectionCallbackResult) {
+    console.error('[App onUnhandledRejection]', res.reason)
   },
 })

@@ -1,9 +1,22 @@
 /**index.less 商品展览页**/
+
+/* ======== 设计系统变量 ======== */
+@color-gold: #c9a96e;
+@color-dark: #1a1a1a;
+@color-text-muted: #9a9a9a;
+@color-bg: #f5f6f8;
+@color-cream: #f5f1ea;
+@color-card-bg: #fff;
+@color-border: #ece9e4;
+@color-banner-from: #161513;
+@color-banner-to: #2a2723;
+@color-mask: rgba(22, 21, 19, 0.75);
+
 page {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #f5f6f8;
+  background: @color-bg;
 }
 
 .page {
@@ -15,14 +28,14 @@ page {
 
 /* 顶部横幅 */
 .banner {
-  background: linear-gradient(160deg, #161513 0%, #2a2723 100%);
+  background: linear-gradient(160deg, @color-banner-from 0%, @color-banner-to 100%);
   padding: 64rpx 32rpx 112rpx;
   text-align: center;
 
   .banner-eyebrow {
     font-size: 20rpx;
     letter-spacing: 10rpx;
-    color: #c9a96e;
+    color: @color-gold;
   }
 
   .banner-title {
@@ -30,14 +43,14 @@ page {
     font-size: 64rpx;
     font-weight: 500;
     letter-spacing: 16rpx;
-    color: #f5f1ea;
+    color: @color-cream;
   }
 
   .banner-line {
     width: 48rpx;
     height: 2rpx;
     margin: 28rpx auto;
-    background: #c9a96e;
+    background: @color-gold;
   }
 
   .banner-subtitle {
@@ -54,7 +67,7 @@ page {
   margin: -48rpx 24rpx 0;
   padding: 0 24rpx;
   height: 80rpx;
-  background: #fff;
+  background: @color-card-bg;
   border-radius: 40rpx;
   box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
   position: relative;
@@ -111,7 +124,7 @@ page {
   .category-text {
     font-size: 28rpx;
     letter-spacing: 4rpx;
-    color: #9a9a9a;
+    color: @color-text-muted;
   }
 
   .category-underline {
@@ -136,27 +149,27 @@ page {
 
   .category-active {
     .category-diamond {
-      background: #c9a96e;
+      background: @color-gold;
     }
 
     .category-text {
       font-size: 30rpx;
       font-weight: 500;
       letter-spacing: 6rpx;
-      color: #1a1a1a;
+      color: @color-dark;
     }
 
     .category-underline {
       .underline-line {
-        background: linear-gradient(90deg, transparent, #c9a96e);
+        background: linear-gradient(90deg, transparent, @color-gold);
 
         &:last-child {
-          background: linear-gradient(90deg, #c9a96e, transparent);
+          background: linear-gradient(90deg, @color-gold, transparent);
         }
       }
 
       .underline-dot {
-        background: #c9a96e;
+        background: @color-gold;
       }
     }
   }
@@ -178,8 +191,8 @@ page {
 .product-card {
   width: 100%;
   margin: 0 0 32rpx;
-  background: #fff;
-  border: 1rpx solid #ece9e4;
+  background: @color-card-bg;
+  border: 1rpx solid @color-border;
   border-radius: 4rpx;
   overflow: hidden;
 }
@@ -207,7 +220,7 @@ page {
     margin-bottom: 12rpx;
     font-size: 20rpx;
     letter-spacing: 4rpx;
-    color: #f5f1ea;
+    color: @color-cream;
     background: rgba(22, 21, 19, 0.72);
   }
 
@@ -220,13 +233,13 @@ page {
     line-height: 64rpx;
     text-align: center;
     font-size: 34rpx;
-    color: #f5f1ea;
+    color: @color-cream;
     background: rgba(22, 21, 19, 0.45);
     border-radius: 50%;
   }
 
   .fav-active {
-    color: #c9a96e;
+    color: @color-gold;
   }
 }
 
@@ -239,7 +252,7 @@ page {
   font-size: 36rpx;
   font-weight: 500;
   letter-spacing: 8rpx;
-  color: #1a1a1a;
+  color: @color-dark;
 }
 
 .product-enname {
@@ -260,18 +273,18 @@ page {
     content: '';
     width: 28rpx;
     height: 1rpx;
-    background: linear-gradient(90deg, transparent, #c9a96e);
+    background: linear-gradient(90deg, transparent, @color-gold);
   }
 
   &::after {
-    background: linear-gradient(90deg, #c9a96e, transparent);
+    background: linear-gradient(90deg, @color-gold, transparent);
   }
 }
 
 .product-meta {
   font-size: 22rpx;
   letter-spacing: 2rpx;
-  color: #9a9a9a;
+  color: @color-text-muted;
 }
 
 .product-rarity {
@@ -283,14 +296,14 @@ page {
   .rarity-label {
     font-size: 20rpx;
     letter-spacing: 4rpx;
-    color: #9a9a9a;
+    color: @color-text-muted;
     margin-right: 16rpx;
   }
 
   .rarity-diamonds {
     font-size: 20rpx;
     letter-spacing: 6rpx;
-    color: #c9a96e;
+    color: @color-gold;
   }
 }
 
@@ -314,7 +327,7 @@ page {
   margin-top: 16rpx;
   font-size: 22rpx;
   letter-spacing: 2rpx;
-  color: #9a9a9a;
+  color: @color-text-muted;
 }
 
 .product-price-line {
@@ -326,25 +339,25 @@ page {
   .price-label {
     font-size: 20rpx;
     letter-spacing: 4rpx;
-    color: #9a9a9a;
+    color: @color-text-muted;
     margin-right: 16rpx;
   }
 
   .price-symbol {
     font-size: 24rpx;
-    color: #1a1a1a;
+    color: @color-dark;
   }
 
   .price-value {
     font-size: 40rpx;
     font-weight: 600;
     letter-spacing: 2rpx;
-    color: #1a1a1a;
+    color: @color-dark;
   }
 
   .price-unit {
     font-size: 20rpx;
-    color: #9a9a9a;
+    color: @color-text-muted;
     margin-left: 8rpx;
   }
 }
@@ -364,18 +377,18 @@ page {
 
   .action-outline {
     margin-right: 20rpx;
-    color: #1a1a1a;
-    border: 1rpx solid #1a1a1a;
+    color: @color-dark;
+    border: 1rpx solid @color-dark;
   }
 
   .action-favored {
-    color: #c9a96e;
-    border-color: #c9a96e;
+    color: @color-gold;
+    border-color: @color-gold;
   }
 
   .action-solid {
-    color: #f5f1ea;
-    background: #1a1a1a;
+    color: @color-cream;
+    background: @color-dark;
   }
 }
 
@@ -390,7 +403,7 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(22, 21, 19, 0.75);
+  background: @color-mask;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.35s ease, visibility 0s linear 0.35s;
@@ -414,7 +427,7 @@ page {
   max-height: 82vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, #a8854e 0%, #e8d5a8 30%, #c9a96e 55%, #f0e2bc 80%, #a8854e 100%);
+  background: linear-gradient(135deg, #a8854e 0%, #e8d5a8 30%, @color-gold 55%, #f0e2bc 80%, #a8854e 100%);
   padding: 8rpx;
   border-radius: 32rpx;
   box-sizing: border-box;
@@ -442,7 +455,7 @@ page {
     font-size: 34rpx;
     font-weight: 500;
     letter-spacing: 6rpx;
-    color: #1a1a1a;
+    color: @color-dark;
   }
 
   .case-subtitle {
@@ -455,7 +468,7 @@ page {
   .case-close {
     padding: 8rpx;
     font-size: 32rpx;
-    color: #c9a96e;
+    color: @color-gold;
   }
 }
 
@@ -463,7 +476,7 @@ page {
   width: 48rpx;
   height: 2rpx;
   margin: 20rpx 0;
-  background: #c9a96e;
+  background: @color-gold;
 }
 
 .case-scroll {
@@ -483,7 +496,7 @@ page {
     text-align: center;
     font-size: 24rpx;
     letter-spacing: 4rpx;
-    color: #9a9a9a;
+    color: @color-text-muted;
   }
 }
 

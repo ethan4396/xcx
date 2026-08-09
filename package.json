@@ -1,14 +1,14 @@
 {
-  "name": "miniprogram-ts-less-quickstart",
+  "name": "juranxuancai1",
   "version": "1.0.0",
-  "description": "",
+  "description": "居然选材 — 高端奢石选品展示微信小程序",
   "scripts": {
+    "lint": "echo TODO: ESLint"
   },
-  "keywords": [],
+  "keywords": ["wechat", "miniprogram", "marble"],
   "author": "",
-  "license": "",
-  "dependencies": {
-  },
+  "license": "UNLICENSED",
+  "dependencies": {},
   "devDependencies": {
     "miniprogram-api-typings": "^2.8.3-1"
   }
